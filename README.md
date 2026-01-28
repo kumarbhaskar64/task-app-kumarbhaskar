@@ -1,66 +1,144 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+## About Task CRUD App
 
-## About Laravel
+A Task Management Application with both REST API (Laravel) and a simple Vue.js frontend. experience to be truly fulfilling. The project demonstrates backend API development, frontend integration, validation, testing, and clean architecture practices.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## Project Setup Instructions
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+### 1 Clone the repository
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+ https://github.com/kumarbhaskar64/task-app-kumarbhaskar.git
+ cd task-app-kumarbhaskar
 
-## Learning Laravel
+### 2 Backend setup (Laravel)
+Install backend dependency
+ composer install
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+Create environment file:
+ cp .env.example .env
 
-You may also try the [Laravel Bootcamp](https://bootcamp.laravel.com), where you will be guided through building a modern Laravel application from scratch.
+Generate Application key
+  php artisan key:generate
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+### 3 Database Migrations & Seeders
+Run migration
+ php artisan migrate
 
-## Laravel Sponsors
+Run seeders
+ php artisan db:seed
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+### 4 Run Test
+Run Task API tests
+ php artisan test tests/Feature/TaskApiTest.php
 
-### Premium Partners
+### 5 Frontend Setup (Vue n Vite)
+Install Node dependencies:
+ npm install
 
-- **[Vehikl](https://vehikl.com/)**
-- **[Tighten Co.](https://tighten.co)**
-- **[WebReinvent](https://webreinvent.com/)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel/)**
-- **[Cyber-Duck](https://cyber-duck.co.uk)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Jump24](https://jump24.co.uk)**
-- **[Redberry](https://redberry.international/laravel/)**
-- **[Active Logic](https://activelogic.com)**
-- **[byte5](https://byte5.de)**
-- **[OP.GG](https://op.gg)**
+Run Vite dev server:
+ npm run dev
 
-## Contributing
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+## API Endpoints Documentation
 
-## Code of Conduct
+Base URL (local): http://localhost/task-app-kumarbhaskar/public/api
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+### 1 Get All Task : /tasks 
+	(GET) : http://localhost/task-app-kumarbhaskar/public/api/tasks?per_page=2
+	Response :
+	{
+	    "data": [
+	        {
+	            "id": 7,
+	            "title": "Eveniet quod voluptate ut voluptas.",
+	            "description": "Sed enim fugiat autem provident enim dolores. Rem cum perspiciatis sed qui qui accusamus quia. Dolorem tempora quia fugiat sint sed.",
+	            "status": "pending",
+	            "due_date": null,
+	            "created_at": "2026-01-28T03:26:37.000000Z",
+	            "updated_at": "2026-01-28T03:26:52.000000Z",
+	            "deleted_at": "2026-01-28T03:26:52.000000Z"
+	        },
+	        {
+	            "id": 8,
+	            "title": "Praesentium et laborum occaecati.",
+	            "description": "Odio culpa repellendus occaecati architecto. Error vel enim quia et reiciendis. Rem beatae cumque ipsa iusto quis aspernatur. Provident sint nesciunt cum molestiae.",
+	            "status": "completed",
+	            "due_date": null,
+	            "created_at": "2026-01-28T03:26:37.000000Z",
+	            "updated_at": "2026-01-28T03:26:37.000000Z",
+	            "deleted_at": "2026-01-28T03:26:37.000000Z"
+	        }
+	    ],
+	    "meta": {
+	        "current_page": 1,
+	        "last_page": 4,
+	        "per_page": 2,
+	        "total": 8
+	    }
+	}
 
-## Security Vulnerabilities
+### 2 Create new Task (POST): /tasks 
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+ http://localhost/task-app-kumarbhaskar/public/api/tasks/7
 
-## License
+ Request Data: 
+ 	{title: "My Task", status: "pending"}
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+ Response Data :
+	 {
+	    "data": {
+	        "id": 16,
+	        "title": "My Task",
+	        "description": null,
+	        "status": "pending",
+	        "due_date": null,
+	        "created_at": "2026-01-28T04:19:30.000000Z",
+	        "updated_at": "2026-01-28T04:19:30.000000Z",
+	        "deleted_at": "2026-01-28T04:19:30.000000Z"
+	    }
+	}
+
+### 3 Get single task : /tasks/{id} 
+ (GET) : http://localhost/task-app-kumarbhaskar/public/api/tasks/7
+ Response Data :
+ {
+    "data": {
+        "id": 7,
+        "title": "Eveniet quod voluptate ut voluptas.",
+        "description": "Sed enim fugiat autem provident enim dolores. Rem cum perspiciatis sed qui qui accusamus quia. Dolorem tempora quia fugiat sint sed.",
+        "status": "pending",
+        "due_date": null,
+        "created_at": "2026-01-28T03:26:37.000000Z",
+        "updated_at": "2026-01-28T03:26:52.000000Z",
+        "deleted_at": "2026-01-28T03:26:52.000000Z"
+    }
+}
+
+
+### 4 Update task (PUT): /tasks/{id} 
+	Request Data :
+	{status: "completed"}
+
+	Response Data :
+	 {
+	    "data": {
+	        "id": 16,
+	        "title": "My Task",
+	        "description": null,
+	        "status": "completed",
+	        "due_date": null,
+	        "created_at": "2026-01-28T04:19:30.000000Z",
+	        "updated_at": "2026-01-28T04:21:12.000000Z",
+	        "deleted_at": "2026-01-28T04:21:12.000000Z"
+	    }
+	}
+
+### 5 Delete task :  /tasks/{id} 
+ (DELETE) : http://localhost/task-app-kumarbhaskar/public/api/tasks/8
+ Response :
+ 204 No Content
+
+
+
+
+
